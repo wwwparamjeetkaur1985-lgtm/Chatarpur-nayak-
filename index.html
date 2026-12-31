@@ -1,108 +1,519 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
- <link rel="manifest" href="manifest%20(1).json">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><title>Chatarpur Nayak</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest%20(1).json">
+<title>Chatarpur Nayak</title>
+
 <style>
-:root{--g:#14532d;--bg:#f4f7f4;--line:#dbe5dc;--ink:#17251b}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,sans-serif}
-header{background:var(--g);color:#fff;padding:22px 18px}header h1{margin:0;font-size:25px}header p{margin:5px 0 0}
-main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
-button{border:0;border-radius:10px;padding:11px 14px;background:var(--g);color:white;font-weight:650;font-size:14px;cursor:pointer}
-.tabs button{background:#e2eee4;color:var(--g);white-space:nowrap}.tabs button.active{background:var(--g);color:#fff}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
-h2{font-size:19px;margin:0 0 12px}label{display:block;font-weight:650;margin:11px 0 5px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:white}
-textarea{min-height:90px}.wide{width:100%;margin-top:12px}.muted{color:#647168;font-size:13px}
-.notice{background:#fff8df;border:1px solid #f0df9e;border-radius:10px;padding:11px;font-size:13px}
-.item{border-top:1px solid var(--line);padding:13px 0}.item:first-child{border:0}
-.pill{display:inline-block;background:#e8f2ea;color:var(--g);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700}
-.photo{width:78px;height:78px;object-fit:cover;border-radius:12px;background:#edf2ee}.row{display:flex;gap:12px;align-items:center}
-.hidden{display:none}.empty{text-align:center;color:#68756c;padding:18px}.danger{background:#8b2419}
+:root{
+ --green:#14532d;--light:#eaf4ec;--bg:#f4f7f4;
+ --ink:#17251b;--line:#dbe5dc;--orange:#f59e0b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:15px system-ui,-apple-system,sans-serif}
+header{background:var(--green);color:white;padding:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:15px;background:white;
+ color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:900}
+header h1{font-size:21px;margin:0}
+header p{margin:3px 0 0;font-size:12px;color:#e1f1e4}
+.lang{margin-left:auto;background:white;color:var(--green);padding:8px 10px}
+main{max-width:760px;margin:auto;padding:14px}
+.hero{background:linear-gradient(125deg,#14532d,#267849);
+ color:white;border-radius:20px;padding:22px;margin-bottom:15px}
+.hero h2{font-size:24px;margin:0 0 8px}
+.hero p{margin:0 0 15px;color:#e4f5e7}
+.hero button{background:white;color:var(--green)}
+.card{background:white;border:1px solid var(--line);
+ border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:16px;margin:15px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.service{background:white;border:1px solid var(--line);
+ border-radius:15px;padding:15px 10px;text-align:center;
+ min-height:110px;cursor:pointer;color:var(--ink)}
+.service .emoji{font-size:28px;display:block;margin-bottom:7px}
+.service b{font-size:13px}
+button{border:0;border-radius:10px;padding:11px 14px;
+ background:var(--green);color:white;font-weight:650;
+ font-size:14px;cursor:pointer}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}
+.tabs button{white-space:nowrap;background:#e2eee4;color:var(--green)}
+.tabs button.active{background:var(--green);color:white}
+label{display:block;font-weight:650;margin:11px 0 5px}
+input,textarea,select{width:100%;padding:12px;
+ border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:white}
+textarea{min-height:90px}
+.wide{width:100%;margin-top:12px}
+.muted{color:#647168;font-size:13px}
+.notice{background:#fff8df;border:1px solid #f0df9e;
+ border-radius:10px;padding:12px;font-size:13px}
+.item{border-top:1px solid var(--line);padding:13px 0}
+.item:first-child{border:0}
+.pill{display:inline-block;background:#e8f2ea;color:var(--green);
+ border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700}
+.photo{width:78px;height:78px;object-fit:cover;
+ border-radius:12px;background:#edf2ee}
+.row{display:flex;gap:12px;align-items:center}
+.hidden{display:none}
+.empty{text-align:center;color:#68756c;padding:18px}
+.danger{background:#8b2419}
 footer{text-align:center;color:#68756c;font-size:12px;padding:20px}
-</style></head>
+.bottom{display:flex;justify-content:space-around;gap:4px;
+ background:white;border-top:1px solid var(--line);
+ position:sticky;bottom:0;padding:8px 3px;z-index:2}
+.bottom button{background:transparent;color:var(--green);
+ font-size:11px;padding:8px 5px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+
 <body>
-<header><h1>Chatarpur Nayak</h1><p>गाँव की जानकारी और जन-शिकायत मंच</p></header>
+
+<header>
+ <div class="brand">
+  <div class="logo">CN</div>
+  <div>
+   <h1>CHATARPUR NAYAK</h1>
+   <p>गाँव की जानकारी और जन-सेवा मंच</p>
+  </div>
+  <button class="lang" id="languageBtn">हिन्दी</button>
+ </div>
+</header>
+
 <main>
+
 <nav class="tabs">
-<button class="active" data-tab="home">होम</button><button data-tab="complaints">शिकायतें</button>
-<button data-tab="newComplaint">शिकायत दर्ज करें</button><button data-tab="candidates">प्रधान प्रत्याशी</button>
-<button data-tab="newCandidate">प्रत्याशी जोड़ें</button><button data-tab="admin">Admin</button>
+ <button class="active" data-tab="home">Home</button>
+ <button data-tab="complaints">Complaints</button>
+ <button data-tab="newComplaint">Submit Complaint</button>
+ <button data-tab="candidates">Pratyashi</button>
+ <button data-tab="newCandidate">Add Pratyashi</button>
+ <button data-tab="panchayat">Panchayat</button>
+ <button data-tab="notices">Notices</button>
+ <button data-tab="development">Development</button>
+ <button data-tab="schemes">Schemes</button>
+ <button data-tab="education">Education & Sports</button>
+ <button data-tab="gallery">Gallery</button>
+ <button data-tab="contacts">Contacts</button>
+ <button data-tab="admin">Admin</button>
 </nav>
-<section id="home" class="panel"><div class="card"><h2>Chatarpur Nayak में आपका स्वागत है</h2>
-<p>यह गाँव की शिकायतों और ग्राम प्रधान प्रत्याशियों की जानकारी साझा करने का मंच है।</p>
-<div class="notice">ऑनलाइन संस्करण: डेटा Firebase में सेव होगा। शिकायतकर्ता का मोबाइल नंबर सार्वजनिक सूची में नहीं दिखेगा।</div></div>
-<div class="card"><h2>सुविधाएँ</h2><p>✓ शिकायत दर्ज करें और उसका स्टेटस देखें</p><p>✓ प्रत्याशी का नाम, फोटो और नंबर भेजें</p><p>✓ Admin की मंज़ूरी के बाद प्रत्याशी प्रकाशित हों</p></div></section>
-<section id="complaints" class="panel hidden"><div class="card"><h2>सभी शिकायतें</h2><div id="complaintList" class="muted">लोड हो रहा है…</div></div></section>
-<section id="newComplaint" class="panel hidden"><div class="card"><h2>नई शिकायत दर्ज करें</h2>
-<form id="complaintForm"><label>आपका नाम (वैकल्पिक)</label><input name="person" maxlength="60">
-<label>मोबाइल नंबर (वैकल्पिक; सार्वजनिक नहीं होगा)</label><input name="phone" inputmode="tel" maxlength="15">
-<label>शिकायत का विषय</label><input name="subject" required maxlength="100">
-<label>शिकायत का विवरण</label><textarea name="details" required maxlength="1200"></textarea>
-<button class="wide">शिकायत जमा करें</button></form><p class="muted">आपका मोबाइल नंबर सार्वजनिक शिकायत सूची में नहीं दिखेगा।</p></div></section>
-<section id="candidates" class="panel hidden"><div class="card"><h2>मंज़ूर ग्राम प्रधान प्रत्याशी</h2><div id="candidateList" class="muted">लोड हो रहा है…</div></div></section>
-<section id="newCandidate" class="panel hidden"><div class="card"><h2>प्रत्याशी की जानकारी भेजें</h2>
-<form id="candidateForm"><label>प्रत्याशी का नाम</label><input name="name" required maxlength="80">
-<label>मोबाइल नंबर</label><input name="phone" required inputmode="tel" maxlength="15">
-<label>फोटो</label><input name="photo" type="file" accept="image/*" required>
-<button class="wide">मंज़ूरी के लिए भेजें</button></form>
-<p class="muted">जानकारी Admin की मंज़ूरी के बाद सार्वजनिक होगी। कृपया प्रत्याशी की सहमति से ही उनका नंबर और फोटो भेजें।</p></div></section>
-<section id="admin" class="panel hidden"><div class="card"><h2>Admin Login</h2>
-<div class="notice">Admin के लिए Firebase Email/Password login चालू होना और सुरक्षा नियमों में Admin UID सेट होना ज़रूरी है।</div>
-<form id="loginForm"><label>Admin email</label><input name="email" type="email" required>
-<label>Password</label><input name="password" type="password" required>
-<button class="wide">Login</button></form>
-<div id="adminArea" class="hidden"><p id="adminWho" class="muted"></p><button id="logout" class="danger">Logout</button>
-<h3>प्रत्याशी मंज़ूरी</h3><div id="pendingList"></div><h3>शिकायतों का स्टेटस</h3><div id="adminComplaints"></div></div></div></section>
-<footer>Chatarpur Nayak • Online prototype</footer>
+
+<!-- HOME -->
+<section id="home" class="panel">
+ <div class="hero">
+  <h2 id="welcomeTitle">Welcome to Chatarpur Nayak!</h2>
+  <p id="welcomeText">Together for a better village.</p>
+  <button data-go="panchayat">Explore Panchayat →</button>
+ </div>
+
+ <div class="card">
+  <h2>Village Services | ग्राम सेवाएँ</h2>
+  <div class="grid">
+   <button class="service" data-go="complaints"><span class="emoji">📢</span><b>Complaints<br>शिकायतें</b></button>
+   <button class="service" data-go="candidates"><span class="emoji">👤</span><b>Pradhan Pratyashi<br>प्रधान प्रत्याशी</b></button>
+   <button class="service" data-go="panchayat"><span class="emoji">🏛️</span><b>Panchayat Info<br>पंचायत जानकारी</b></button>
+   <button class="service" data-go="notices"><span class="emoji">📣</span><b>Notices<br>सूचनाएँ</b></button>
+   <button class="service" data-go="development"><span class="emoji">🏗️</span><b>Development<br>विकास कार्य</b></button>
+   <button class="service" data-go="schemes"><span class="emoji">📋</span><b>Government Schemes<br>सरकारी योजनाएँ</b></button>
+   <button class="service" data-go="education"><span class="emoji">🎓</span><b>Education & Sports<br>शिक्षा और खेल</b></button>
+   <button class="service" data-go="gallery"><span class="emoji">📸</span><b>Village Gallery<br>गाँव की तस्वीरें</b></button>
+   <button class="service" data-go="contacts"><span class="emoji">☎️</span><b>Important Contacts<br>जरूरी संपर्क</b></button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Latest Announcements | ताजा सूचनाएँ</h2>
+  <p class="muted">Village announcements will appear here after they are added by Admin.</p>
+  <button data-go="notices">View Notices</button>
+ </div>
+
+ <div class="card">
+  <h2>Village Development | गाँव का विकास</h2>
+  <p class="muted">Information and photographs of village development projects will appear here.</p>
+  <button data-go="development">View Projects</button>
+ </div>
+
+ <div class="card">
+  <h2>Important Contacts | जरूरी संपर्क</h2>
+  <p class="muted">Find Panchayat and emergency contact information.</p>
+  <button data-go="contacts">View Contacts</button>
+ </div>
+</section>
+
+<!-- COMPLAINTS -->
+<section id="complaints" class="panel hidden">
+ <div class="card">
+  <h2>Public Complaints | सार्वजनिक शिकायतें</h2>
+  <div id="complaintList" class="muted">Loading...</div>
+ </div>
+</section>
+
+<section id="newComplaint" class="panel hidden">
+ <div class="card">
+  <h2>Submit a Complaint | शिकायत दर्ज करें</h2>
+  <form id="complaintForm">
+   <label>Your name (optional)</label>
+   <input name="person" maxlength="60">
+   <label>Mobile number (optional, private)</label>
+   <input name="phone" inputmode="tel" maxlength="15">
+   <label>Complaint subject</label>
+   <input name="subject" required maxlength="100">
+   <label>Complaint details</label>
+   <textarea name="details" required maxlength="1200"></textarea>
+   <button class="wide">Submit Complaint</button>
+  </form>
+  <p class="muted">Your name and phone number will not be displayed in the public complaint list.</p>
+ </div>
+</section>
+
+<!-- CANDIDATES -->
+<section id="candidates" class="panel hidden">
+ <div class="card">
+  <h2>Approved Gram Pradhan Pratyashi</h2>
+  <div id="candidateList" class="muted">Loading...</div>
+ </div>
+</section>
+
+<section id="newCandidate" class="panel hidden">
+ <div class="card">
+  <h2>Submit Pratyashi Information</h2>
+  <form id="candidateForm">
+   <label>Candidate name</label>
+   <input name="name" required maxlength="80">
+   <label>Mobile number</label>
+   <input name="phone" required inputmode="tel" maxlength="15">
+   <label>Photo</label>
+   <input name="photo" type="file" accept="image/*" required>
+   <button class="wide">Submit for Approval</button>
+  </form>
+  <p class="muted">Information will be public only after Admin approval. Submit a person's photo and phone number only with their permission.</p>
+ </div>
+</section>
+
+<!-- PANCHAYAT -->
+<section id="panchayat" class="panel hidden">
+ <div class="card">
+  <h2>Gram Panchayat Information</h2>
+  <div class="notice">Official details can be added by the Panchayat Admin.</div>
+  <h3>Gram Pradhan</h3>
+  <p id="pradhanInfo">Name and contact details to be added.</p>
+  <h3>Panchayat Secretary</h3>
+  <p id="secretaryInfo">Details to be added.</p>
+  <h3>Ward Members</h3>
+  <p>Ward member information to be added.</p>
+  <h3>Office Address</h3>
+  <p>Chatarpur Nayak Gram Panchayat</p>
+  <h3>Office Hours</h3>
+  <p>To be confirmed by the Panchayat.</p>
+ </div>
+</section>
+
+<!-- NOTICES -->
+<section id="notices" class="panel hidden">
+ <div class="card">
+  <h2>Notices & Announcements</h2>
+  <div class="empty">No announcements have been published yet.</div>
+  <h3>Gram Sabha</h3>
+  <p class="muted">Meeting dates and decisions can be published here.</p>
+ </div>
+</section>
+
+<!-- DEVELOPMENT -->
+<section id="development" class="panel hidden">
+ <div class="card">
+  <h2>Village Development Tracker</h2>
+  <div class="empty">No development projects have been added yet.</div>
+  <p class="muted">Roads, drains, street lights and other projects can be listed here with progress and photos.</p>
+ </div>
+</section>
+
+<!-- SCHEMES -->
+<section id="schemes" class="panel hidden">
+ <div class="card">
+  <h2>Government Schemes</h2>
+  <div class="item"><b>PM Awas Yojana</b><p class="muted">Housing scheme information. Check eligibility through official government sources.</p></div>
+  <div class="item"><b>Ayushman Bharat</b><p class="muted">Health scheme information. Eligibility and benefits should be checked through official sources.</p></div>
+  <div class="item"><b>Other Government Schemes</b><p class="muted">More verified scheme information can be added here.</p></div>
+ </div>
+</section>
+
+<!-- EDUCATION AND SPORTS -->
+<section id="education" class="panel hidden">
+ <div class="card">
+  <h2>Education & Sports</h2>
+  <h3>Education</h3>
+  <p class="muted">School information, educational announcements and activities can be added here.</p>
+  <h3>Sports</h3>
+  <p class="muted">Village tournaments, sports events and achievements can be shared here.</p>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="panel hidden">
+ <div class="card">
+  <h2>Village Gallery</h2>
+  <div class="empty">Village photographs and event photos will appear here after they are added.</div>
+ </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" class="panel hidden">
+ <div class="card">
+  <h2>Important Contacts</h2>
+  <div class="item"><b>Emergency</b><p class="muted">India emergency number: 112</p></div>
+  <div class="item"><b>Women Helpline</b><p class="muted">181</p></div>
+  <div class="item"><b>Child Helpline</b><p class="muted">1098</p></div>
+  <div class="item"><b>Gram Pradhan</b><p class="muted">Contact details to be added.</p></div>
+  <div class="item"><b>Panchayat Office</b><p class="muted">Contact details to be added.</p></div>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="panel hidden">
+ <div class="card">
+  <h2>Admin Login</h2>
+  <div class="notice">Admin access requires Firebase Email/Password login and correct Firebase security rules.</div>
+  <form id="loginForm">
+   <label>Admin email</label>
+   <input name="email" type="email" required>
+   <label>Password</label>
+   <input name="password" type="password" required>
+   <button class="wide">Login</button>
+  </form>
+  <div id="adminArea" class="hidden">
+   <p id="adminWho" class="muted"></p>
+   <button id="logout" class="danger">Logout</button>
+   <h3>Candidate Approval</h3>
+   <div id="pendingList"></div>
+   <h3>Complaint Status</h3>
+   <div id="adminComplaints"></div>
+  </div>
+ </div>
+</section>
+
+<footer>Chatarpur Nayak • Village Community Portal</footer>
 </main>
+
+<div class="bottom">
+ <button data-go="home">🏠<br>Home</button>
+ <button data-go="complaints">📢<br>Complaints</button>
+ <button data-go="candidates">👤<br>Pratyashi</button>
+ <button data-go="panchayat">🏛️<br>Panchayat</button>
+ <button data-go="contacts">☎️<br>Contacts</button>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+import {
+ getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+ getFirestore,collection,addDoc,getDocs,query,where,orderBy,
+ serverTimestamp,doc,updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+ getStorage,ref,uploadBytes,getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js";
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), storage=getStorage(app);
-const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentUser=null, complaints=[], candidates=[];
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));refresh()});
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+let currentUser=null,complaints=[],candidates=[];
+
+function openTab(id){
+ document.querySelectorAll("[data-tab]").forEach(b=>
+  b.classList.toggle("active",b.dataset.tab===id));
+ document.querySelectorAll(".panel").forEach(p=>
+  p.classList.toggle("hidden",p.id!==id));
+ refresh();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-tab]").forEach(b=>
+ b.onclick=()=>openTab(b.dataset.tab));
+
+document.querySelectorAll("[data-go]").forEach(b=>
+ b.onclick=()=>openTab(b.dataset.go));
+
 function msg(s){alert(s)}
+
+// Simple language switch for the main welcome area
+let hindi=false;
+$("#languageBtn").onclick=()=>{
+ hindi=!hindi;
+ $("#languageBtn").textContent=hindi?"English":"हिन्दी";
+ $("#welcomeTitle").textContent=hindi?
+ "चतरपुर नायक में आपका स्वागत है!":"Welcome to Chatarpur Nayak!";
+ $("#welcomeText").textContent=hindi?
+ "बेहतर गाँव के लिए मिलकर काम करें।":"Together for a better village.";
+};
+
+// Load existing Firebase data
 async function refresh(){
  try{
-  const cq=query(collection(db,"complaints"),orderBy("createdAt","desc")); const cs=await getDocs(cq);
+  const cq=query(collection(db,"complaints"),orderBy("createdAt","desc"));
+  const cs=await getDocs(cq);
   complaints=cs.docs.map(d=>({id:d.id,...d.data()}));
-  $("#complaintList").innerHTML=complaints.length?complaints.map(c=>`<div class="item"><b>${esc(c.subject)}</b><p>${esc(c.details)}</p><span class="pill">${esc(c.status||"नई")}</span><p class="muted">दर्जकर्ता: ${esc(c.person||"नाम नहीं दिया")} • ${c.createdAt?.toDate?.().toLocaleDateString("hi-IN")||"अभी"}</p></div>`).join(""):'<div class="empty">अभी कोई शिकायत नहीं है।</div>';
+
+  $("#complaintList").innerHTML=complaints.length?
+   complaints.map(c=>`
+    <div class="item">
+     <b>${esc(c.subject)}</b>
+     <p>${esc(c.details)}</p>
+     <span class="pill">${esc(c.status||"नई")}</span>
+     <p class="muted">${c.createdAt?.toDate?.().toLocaleDateString("en-IN")||"Recently submitted"}</p>
+    </div>`).join("") :
+   '<div class="empty">No complaints yet.</div>';
+
   const qy=query(collection(db,"candidates"),where("status","==","approved"));
-  const ca=await getDocs(qy); candidates=ca.docs.map(d=>({id:d.id,...d.data()}));
-  $("#candidateList").innerHTML=candidates.length?candidates.map(c=>`<div class="item row">${c.photoUrl?`<img class="photo" src="${esc(c.photoUrl)}" alt="प्रत्याशी फोटो">`:'<div class="photo"></div>'}<div><b>${esc(c.name)}</b><p>${esc(c.phone)}</p></div></div>`).join(""):'<div class="empty">अभी कोई मंज़ूर प्रत्याशी नहीं है।</div>';
-  if(currentUser) await renderAdmin();
- }catch(e){console.error(e);$("#complaintList").textContent="डेटा लोड नहीं हुआ: "+e.message;$("#candidateList").textContent="डेटा लोड नहीं हुआ। Firebase Rules और Database setup जाँचें।"}
+  const ca=await getDocs(qy);
+  candidates=ca.docs.map(d=>({id:d.id,...d.data()}));
+
+  $("#candidateList").innerHTML=candidates.length?
+   candidates.map(c=>`
+    <div class="item row">
+     ${c.photoUrl?`<img class="photo" src="${esc(c.photoUrl)}" alt="Candidate photo">`:'<div class="photo"></div>'}
+     <div><b>${esc(c.name)}</b><p>${esc(c.phone)}</p></div>
+    </div>`).join("") :
+   '<div class="empty">No approved candidates yet.</div>';
+
+  if(currentUser)await renderAdmin();
+ }catch(e){
+  console.error(e);
+  $("#complaintList").textContent="Data could not load: "+e.message;
+  $("#candidateList").textContent="Data could not load. Please check Firebase setup and Rules.";
+ }
 }
-$("#complaintForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{
- const refDoc=await addDoc(collection(db,"complaints"),{person:f.get("person").trim(),subject:f.get("subject").trim(),details:f.get("details").trim(),status:"नई",createdAt:serverTimestamp()});
- const phone=f.get("phone").trim(); if(phone) await addDoc(collection(db,"privateComplaintContacts"),{complaintId:refDoc.id,phone,createdAt:serverTimestamp()});
- e.target.reset();msg("शिकायत जमा हो गई।");document.querySelector('[data-tab="complaints"]').click();
- }catch(err){msg("शिकायत जमा नहीं हुई: "+err.message)}};
-$("#candidateForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),file=f.get("photo");
- if(!file||file.size>2*1024*1024){msg("2 MB से छोटी फोटो चुनें।");return}
- try{const path="candidate-photos/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const sr=ref(storage,path);
- await uploadBytes(sr,file,{contentType:file.type});const photoUrl=await getDownloadURL(sr);
- await addDoc(collection(db,"candidates"),{name:f.get("name").trim(),phone:f.get("phone").trim(),photoUrl,status:"pending",createdAt:serverTimestamp()});
- e.target.reset();msg("जानकारी मंज़ूरी के लिए भेज दी गई।");document.querySelector('[data-tab="candidates"]').click();
- }catch(err){msg("जानकारी जमा नहीं हुई: "+err.message)}};
-$("#loginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await signInWithEmailAndPassword(auth,f.get("email"),f.get("password"));msg("Login सफल।")}catch(err){msg("Login नहीं हुआ: "+err.message)}};
+
+// Submit complaint
+$("#complaintForm").onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ try{
+  const refDoc=await addDoc(collection(db,"complaints"),{
+   person:f.get("person").trim(),
+   subject:f.get("subject").trim(),
+   details:f.get("details").trim(),
+   status:"नई",
+   createdAt:serverTimestamp()
+  });
+  const phone=f.get("phone").trim();
+  if(phone){
+   await addDoc(collection(db,"privateComplaintContacts"),{
+    complaintId:refDoc.id,phone,createdAt:serverTimestamp()
+   });
+  }
+  e.target.reset();
+  msg("Complaint submitted successfully.");
+  openTab("complaints");
+ }catch(err){msg("Complaint submission failed: "+err.message)}
+};
+
+// Submit candidate
+$("#candidateForm").onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),file=f.get("photo");
+ if(!file||file.size>2*1024*1024){
+  msg("Please choose a photo smaller than 2 MB.");
+  return;
+ }
+ try{
+  const path="candidate-photos/"+crypto.randomUUID()+"-"+
+   file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const sr=ref(storage,path);
+  await uploadBytes(sr,file,{contentType:file.type});
+  const photoUrl=await getDownloadURL(sr);
+  await addDoc(collection(db,"candidates"),{
+   name:f.get("name").trim(),
+   phone:f.get("phone").trim(),
+   photoUrl,status:"pending",createdAt:serverTimestamp()
+  });
+  e.target.reset();
+  msg("Candidate information submitted for approval.");
+  openTab("candidates");
+ }catch(err){msg("Submission failed: "+err.message)}
+};
+
+// Admin login
+$("#loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ try{
+  await signInWithEmailAndPassword(auth,f.get("email"),f.get("password"));
+  msg("Login successful.");
+ }catch(err){msg("Login failed: "+err.message)}
+};
+
 $("#logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{currentUser=u;$("#adminArea").classList.toggle("hidden",!u);$("#loginForm").classList.toggle("hidden",!!u);$("#adminWho").textContent=u?"Login: "+u.email:"";if(u)renderAdmin()});
+
+onAuthStateChanged(auth,u=>{
+ currentUser=u;
+ $("#adminArea").classList.toggle("hidden",!u);
+ $("#loginForm").classList.toggle("hidden",!!u);
+ $("#adminWho").textContent=u?"Login: "+u.email:"";
+ if(u)renderAdmin();
+});
+
+// Admin panel
 async function renderAdmin(){
  try{
- const qy=query(collection(db,"candidates"),where("status","==","pending"));const p=await getDocs(qy);
- $("#pendingList").innerHTML=p.docs.length?p.docs.map(d=>{let c=d.data();return `<div class="item"><b>${esc(c.name)}</b> • ${esc(c.phone)}<div class="row">${c.photoUrl?`<img class="photo" src="${esc(c.photoUrl)}">`:""}<button data-approve="${d.id}">मंज़ूर करें</button><button class="danger" data-reject="${d.id}">अस्वीकार</button></div></div>`}).join(""):'<p class="muted">कोई pending प्रत्याशी नहीं।</p>';
- $("#adminComplaints").innerHTML=complaints.length?complaints.map(c=>`<div class="item"><b>${esc(c.subject)}</b><label>स्थिति बदलें</label><select data-status="${c.id}">${["नई","जाँच में","कार्रवाई जारी","हल हो गई"].map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):'<p class="muted">कोई शिकायत नहीं।</p>';
- document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>updateDoc(doc(db,"candidates",b.dataset.approve),{status:"approved"}).then(refresh).catch(e=>msg(e.message)));
- document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>updateDoc(doc(db,"candidates",b.dataset.reject),{status:"rejected"}).then(refresh).catch(e=>msg(e.message)));
- document.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>updateDoc(doc(db,"complaints",s.dataset.status),{status:s.value}).then(refresh).catch(e=>msg(e.message)));
- }catch(e){$("#pendingList").textContent="Admin डेटा नहीं खुला। Security Rules में Admin UID जाँचें: "+e.message}
+  const qy=query(collection(db,"candidates"),where("status","==","pending"));
+  const p=await getDocs(qy);
+
+  $("#pendingList").innerHTML=p.docs.length?
+   p.docs.map(d=>{
+    let c=d.data();
+    return `<div class="item">
+     <b>${esc(c.name)}</b> • ${esc(c.phone)}
+     <div class="row">
+      ${c.photoUrl?`<img class="photo" src="${esc(c.photoUrl)}" alt="">`:""}
+      <button data-approve="${d.id}">Approve</button>
+      <button class="danger" data-reject="${d.id}">Reject</button>
+     </div>
+    </div>`;
+   }).join(""):'<p class="muted">No pending candidates.</p>';
+
+  $("#adminComplaints").innerHTML=complaints.length?
+   complaints.map(c=>`
+    <div class="item">
+     <b>${esc(c.subject)}</b>
+     <label>Change status</label>
+     <select data-status="${c.id}">
+      ${["नई","जाँच में","कार्रवाई जारी","हल हो गई"].map(s=>
+       `<option ${c.status===s?"selected":""}>${s}</option>`).join("")}
+     </select>
+    </div>`).join("") :
+   '<p class="muted">No complaints.</p>';
+
+  document.querySelectorAll("[data-approve]").forEach(b=>
+   b.onclick=()=>updateDoc(doc(db,"candidates",b.dataset.approve),
+    {status:"approved"}).then(refresh).catch(e=>msg(e.message)));
+
+  document.querySelectorAll("[data-reject]").forEach(b=>
+   b.onclick=()=>updateDoc(doc(db,"candidates",b.dataset.reject),
+    {status:"rejected"}).then(refresh).catch(e=>msg(e.message)));
+
+  document.querySelectorAll("[data-status]").forEach(s=>
+   s.onchange=()=>updateDoc(doc(db,"complaints",s.dataset.status),
+    {status:s.value}).then(refresh).catch(e=>msg(e.message)));
+
+ }catch(e){
+  $("#pendingList").textContent=
+   "Admin data could not load. Please check Firebase security rules: "+e.message;
+ }
 }
+
 refresh();
-</script></body></html>
+</script>
+</body>
+</html>
